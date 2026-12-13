@@ -1,0 +1,105 @@
+/* Shared by the homepage preview and the stand-alone tutorial library. */
+.tutorial-preview, .tutorial-library {
+    color: var(--site-frame-ink);
+    font-family: my_font_primary, sans-serif;
+}
+.tutorial-preview {
+    padding: clamp(36px, 4.5vw, 64px) 0;
+    background: var(--site-frame-surface);
+    border-block-start: 1px solid var(--site-frame-edge);
+}
+.tutorial-preview .section-head, .tutorial-library .section-head { margin-bottom: 1.5rem; }
+.tutorial-preview .section-head p { text-align: center; color: #635c59; }
+.tutorial-grid {
+    color: inherit;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(.8rem, 2vw, 1.5rem);
+    max-width: 88rem;
+    margin: 0 auto;
+    padding: 0;
+}
+.tutorial-card, .tutorial-card:hover {
+    display: block;
+    height: 100%;
+    background: white;
+    border: 1px solid var(--site-frame-edge);
+    border-radius: .75rem;
+    overflow: hidden;
+}
+.tutorial-card:hover, .tutorial-card:focus-visible { border-color: var(--site-frame-accent); }
+.tutorial-card img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #ede8e4; }
+.tutorial-card-body { padding: .85rem 1rem 1.1rem; }
+.tutorial-kicker, .tutorial-number {
+    color: var(--site-frame-accent);
+    font-size: .78rem;
+    font-weight: bold;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+.tutorial-card h3, .tutorial-series strong {
+    display: block;
+    font: bold clamp(1.08rem, 1.5vw, 1.35rem)/1.3 my_font_secondary, sans-serif;
+    margin: .25rem 0 0;
+}
+.tutorial-actions { margin-top: 1.5rem; text-align: center; }
+.tutorial-button, .tutorial-button:hover {
+    display: inline-flex;
+    align-items: center;
+    gap: .6rem;
+    padding: .7rem 1.15rem;
+    background: var(--site-frame-accent);
+    color: white;
+    border-radius: .45rem;
+    font-weight: bold;
+}
+.tutorial-button:hover { background: #6a1b2c; }
+.tutorial-wrap { width: min(72rem, 92%); margin-inline: auto; }
+.tutorial-bar nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: .75rem;
+}
+.tutorial-bar .logo { display: block; }
+.tutorial-intro {
+    background: #f4f1ec;
+    border-bottom: 1px solid var(--site-frame-edge);
+}
+.tutorial-intro .tutorial-wrap {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: clamp(1.25rem, 5vw, 4rem);
+    padding-block: clamp(1.75rem, 5vw, 4rem);
+}
+.tutorial-intro h1 {
+    font: bold clamp(2rem, 4.5vw, 3.6rem)/1.1 my_font_secondary, sans-serif;
+    margin-block: .5rem .8rem;
+}
+.tutorial-intro p { max-width: 48ch; text-align: start; color: #585250; font-size: 1.05rem; margin-bottom: 1.2rem; }
+.tutorial-intro img { border-radius: .8rem; display: block; }
+.tutorial-playlists { max-width: 55rem; padding-block: clamp(2rem, 4vw, 3.5rem); }
+.tutorial-series { border-top: 1px solid var(--site-frame-edge); }
+.tutorial-series:last-child { border-bottom: 1px solid var(--site-frame-edge); }
+.tutorial-series, .tutorial-series:hover {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: clamp(.65rem, 2vw, 1.4rem);
+    padding: 1rem .35rem;
+    cursor: pointer;
+}
+.tutorial-external { color: var(--site-frame-accent); font-size: 1.4rem; }
+.tutorial-series:hover strong, .tutorial-series:focus-visible strong { color: var(--site-frame-accent); text-decoration: underline; }
+.tutorial-series small { display: block; margin-top: .2rem; color: #635c59; font-size: .95rem; }
+.tutorial-bar a:last-child { color: var(--site-frame-accent); }
+.tutorial-bar a:hover { text-decoration: underline; }
+@media (min-width: 64rem) {
+    .tutorial-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 42rem) {
+    .tutorial-grid, .tutorial-intro .tutorial-wrap { grid-template-columns: 1fr; }
+    .tutorial-grid { max-width: 28rem; }
+}
